@@ -1,8 +1,8 @@
-EGA website
+MMEGA website
 ===========
 
 What is in this folder
-  index.html     About page: introduction, what EGA is, methodology, scoreboard
+  index.html     About page: introduction, what MEGA is, methodology, scoreboard
   top100.html    Top 100 table
   check.html     Look up any WCA ID
   assets/        styles, scripts, fonts
@@ -27,7 +27,7 @@ Publish it for free
   a free web address. A custom domain name is the only thing that costs money.
 
 Keeping it fresh
-  The WCA updates its results regularly. To refresh EGA, run the notebook again,
+  The WCA updates its results regularly. To refresh MEGA, run the notebook again,
   replace the data folder, and upload the folder again. Takes about 15 to 20 minutes.
 
 Required credit (already in the footer of every page)

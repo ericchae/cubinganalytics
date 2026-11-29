@@ -1,4 +1,4 @@
-/* EGA: shared helpers for every page. No dependencies. */
+/* MEGA: shared helpers for every page. No dependencies. */
 (function () {
   'use strict';
 

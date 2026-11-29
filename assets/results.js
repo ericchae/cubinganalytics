@@ -1,4 +1,4 @@
-/* EGA Top 100 page. Data: window.EGA_TOP.rows (the best 100 overall plus the best 100 active, merged). */
+/* MEGA Top 100 page. Data: window.EGA_TOP.rows (the best 100 overall plus the best 100 active, merged). */
 (function () {
   'use strict';
   var E = window.EGA, el = E.el;
@@ -13,39 +13,42 @@
   var days = META.active_days || 365;
   document.getElementById('active-label').textContent = 'Only cubers active in the last ' + (days === 365 ? '12 months' : days + ' days');
   if (META.n_active != null) {
-    document.getElementById('lead-text').textContent = 'The ' + TOP_N + ' fastest 3x3 cubers by estimated global average, out of ' + E.fmtInt(META.n_cubers) + ' ranked cubers (' + E.fmtInt(META.n_active) + ' active).';
+    document.getElementById('lead-text').textContent = 'The ' + TOP_N + ' fastest 3x3 cubers by machine estimated global average, out of ' + E.fmtInt(META.n_cubers) + ' ranked cubers (' + E.fmtInt(META.n_active) + ' active).';
   }
 
   var COLS = [
-    { key: 'rank', label: '#', cls: 'c-rank', sort: false },
+    { key: 'rank', label: '#', cls: 'c-rank', title: 'Rank by MEGA' },
     { key: 'n', label: 'Cuber', cls: 'c-name left', type: 'text' },
-    { key: 'e', label: 'EGA (s)', num: true },
+    { key: 'e', label: 'MEGA', num: true },
     { key: 'lo', label: '95% low', num: true },
     { key: 'hi', label: '95% high', num: true },
-    { key: 'rng', label: 'Range', cls: 'c-rng', sort: false },
-    { key: 'k', label: 'Comps', title: 'Competitions attended (3x3)', num: true, desc: true },
-    { key: 'r', label: 'Rounds', title: 'Rounds taken part in (3x3)', num: true, desc: true },
-    { key: 's', label: 'Solves', title: 'Solves attempted (3x3)', num: true, desc: true },
-    { key: 'pr', label: 'Best average (s)', num: true },
-    { key: 'r5', label: 'Last 5 comps (s)', num: true },
-    { key: 'l', label: 'Last competed', type: 'date', desc: true }
+        { key: 'k', label: 'Comps', title: 'Competitions attended (3x3)', num: true, desc: true },
+    { key: 'r', cls: 'h-sm', label: 'Rounds', title: 'Rounds taken part in (3x3)', num: true, desc: true },
+    { key: 's', cls: 'h-sm', label: 'Solves', title: 'Solves attempted (3x3)', num: true, desc: true },
+    { key: 'pr', cls: 'h-md', label: 'Best average', num: true },
+    { key: 'r5', cls: 'h-md', label: 'Last 5 comps', num: true },
+    { key: 'l', cls: 'h-md', label: 'Last competed', type: 'date', desc: true }
   ];
   var state = { key: 'e', dir: 1 };
 
   function visibleRows() {
     var list = ALL.filter(function (r) { return !activeBox.checked || r.a; });
-    list.sort(function (a, b) { return a.e - b.e; });
+    list.sort(function (a, b) { return a.e - b.e || a.id.localeCompare(b.id); });
     list = list.slice(0, TOP_N).map(function (r, i) { return Object.assign({}, r, { rank: i + 1 }); });
     var q = qInput.value.trim().toLowerCase();
     if (q) list = list.filter(function (r) { return r.n.toLowerCase().indexOf(q) >= 0 || r.id.toLowerCase().indexOf(q) >= 0; });
     var key = state.key, dir = state.dir;
+    var col = COLS.filter(function (c) { return c.key === key; })[0] || {};
+    var reversed = dir !== (col.desc ? -1 : 1);
     list.sort(function (a, b) {
-      var x = a[key], y = b[key];
-      if (x == null && y == null) return 0;
-      if (x == null) return 1;
-      if (y == null) return -1;
-      if (typeof x === 'string') return x.localeCompare(y) * dir;
-      return (x - y) * dir;
+      var x = a[key], y = b[key], d = 0;
+      if (x == null && y == null) d = 0;
+      else if (x == null) return 1;
+      else if (y == null) return -1;
+      else if (typeof x === 'string') d = x.localeCompare(y) * dir;
+      else d = (x - y) * dir;
+      if (d !== 0) return d;
+      return reversed ? b.rank - a.rank : a.rank - b.rank;   // ties follow the direction too
     });
     return list;
   }
@@ -76,17 +79,17 @@
         el('td', { class: 'c-rank' }, String(r.rank)),
         el('td', { class: 'c-name name' },
           el('a', { href: 'https://www.worldcubeassociation.org/persons/' + encodeURIComponent(r.id), target: '_blank', rel: 'noopener' }, r.n),
-          el('div', { class: 'sub' }, country ? el('span', null, country) : null, el('span', null, r.id))),
+          el('div', { class: 'sub' }, country ? el('span', null, country) : null,
+            el('a', { class: 'idlink', href: 'check.html#id=' + encodeURIComponent(r.id), title: 'See the full MEGA result for ' + r.id }, r.id))),
         el('td', { class: 'ega' }, E.fmtSec(r.e)),
         el('td', null, E.fmtSec(r.lo)),
         el('td', null, E.fmtSec(r.hi)),
-        el('td', { class: 'c-rng', title: E.fmtSec(r.lo) + ' to ' + E.fmtSec(r.hi) + ' s' }, E.rangeBar(r.lo, r.hi, r.e, lo, hi)),
         el('td', null, E.fmtInt(r.k)),
-        el('td', null, E.fmtInt(r.r)),
-        el('td', null, E.fmtInt(r.s)),
-        el('td', null, E.fmtSec(r.pr)),
-        el('td', null, E.fmtSec(r.r5)),
-        el('td', { class: stale ? 'stale' : '' }, E.fmtDate(r.l))));
+        el('td', { class: 'h-sm' }, E.fmtInt(r.r)),
+        el('td', { class: 'h-sm' }, E.fmtInt(r.s)),
+        el('td', { class: 'h-md' }, E.fmtSec(r.pr)),
+        el('td', { class: 'h-md' }, E.fmtSec(r.r5)),
+        el('td', { class: 'h-md' + (stale ? ' stale' : '') }, E.fmtDate(r.l))));
     });
 
     if (!rows.length) {
@@ -101,7 +104,7 @@
 
   function csv() {
     var rows = visibleRows();
-    var head = ['Rank', 'WCA ID', 'Name', 'Country', 'EGA (s)', '95% low (s)', '95% high (s)', 'Competitions', 'Rounds', 'Solves', 'Best average (s)', 'Last 5 comps (s)', 'Last competed'];
+    var head = ['Rank', 'WCA ID', 'Name', 'Country', 'MEGA', '95% low', '95% high', 'Competitions', 'Rounds', 'Solves', 'Best average', 'Last 5 comps', 'Last competed'];
     var q = function (v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var lines = [head.join(',')].concat(rows.map(function (r) {
       return [r.rank, r.id, r.n, E.countryName(r.c), r.e, r.lo, r.hi, r.k, r.r, r.s, r.pr, r.r5, r.l].map(q).join(',');

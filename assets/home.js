@@ -1,4 +1,4 @@
-/* EGA home page: the hero display and the scoreboard (numbers come from data/metrics.js and data/meta.js). */
+/* MEGA home page: the hero display and the scoreboard (numbers come from data/metrics.js and data/meta.js). */
 (function () {
   'use strict';
   var E = window.EGA, el = E.el, svgEl = E.svgEl;
@@ -20,17 +20,17 @@
     var X = function (i) { return M_.l + (i / (n - 1)) * (plotR - M_.l); };
     var Y = function (v) { return M_.t + (1 - (v - vmin) / (vmax - vmin)) * (Ht - M_.t - M_.b); };
     var s = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + Ht, role: 'img',
-      'aria-label': 'Made-up example. Competition averages for one cuber fall from about 15 seconds to about 10, bounce around, and settle near an estimated global average of 9.52 seconds. The best-ever result of 8.74 and the latest result of 10.31 are both unrepresentative.' });
+      'aria-label': 'Made-up example. Competition averages for one cuber fall from about 15 seconds to about 10, bounce around, and settle near a machine estimated global average of 9.52 seconds. The best-ever result of 8.74 and the latest result of 10.31 are both unrepresentative.' });
 
     [9, 11, 13, 15].forEach(function (v) {
       s.appendChild(svgEl('line', { class: 'grid', x1: M_.l, x2: W - M_.r, y1: Y(v), y2: Y(v) }));
       s.appendChild(svgEl('text', { x: M_.l - 8, y: Y(v) + 4, 'text-anchor': 'end', text: String(v) }));
     });
-    // the EGA band, to the right of the last competition
+    // the MEGA band, to the right of the last competition
     var bx = plotR + 8;
     s.appendChild(svgEl('rect', { x: bx, y: Y(DEMO.hi), width: bandW, height: Y(DEMO.lo) - Y(DEMO.hi), fill: '#ff9b2f', opacity: 0.2, rx: 3 }));
     s.appendChild(svgEl('line', { x1: bx, x2: bx + bandW, y1: Y(DEMO.ega), y2: Y(DEMO.ega), stroke: '#ff9b2f', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
-    s.appendChild(svgEl('text', { class: 'strong', x: bx + bandW / 2, y: Y(DEMO.lo) + 16, 'text-anchor': 'middle', text: 'EGA' }));
+    s.appendChild(svgEl('text', { class: 'strong', x: bx + bandW / 2, y: Y(DEMO.lo) + 16, 'text-anchor': 'middle', text: 'MEGA' }));
 
     var path = DEMO.pts.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('');
     s.appendChild(svgEl('path', { d: path, fill: 'none', stroke: '#5b667c', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
@@ -49,8 +49,8 @@
     var host = document.getElementById('hero-display');
     if (!host) return;
     host.textContent = '';
-    host.appendChild(el('div', { class: 'display-label' }, 'Estimated global average'));
-    host.appendChild(el('div', { class: 'readout' }, E.segDisplay(DEMO.ega, { label: 'EGA 9.52 seconds' }), el('span', { class: 'unit' }, 's')));
+    host.appendChild(el('div', { class: 'display-label' }, 'Machine estimated global average'));
+    host.appendChild(el('div', { class: 'readout' }, E.segDisplay(DEMO.ega, { label: 'MEGA 9.52 seconds' }), el('span', { class: 'unit' }, 's')));
     host.appendChild(el('p', { class: 'display-range' }, '95% range ', el('b', null, DEMO.lo.toFixed(2) + ' to ' + DEMO.hi.toFixed(2) + ' s')));
     var chart = el('div', { class: 'demo-chart' });
     host.appendChild(chart);
@@ -75,6 +75,8 @@
   }
 
   /* ============ Scoreboard ============ */
+  function nm(m) { return m === 'EGA' ? 'MEGA' : m; }
+  var SHORT = { 'Last competition average': 'Last', 'Average of last 3 competitions': 'Last 3', 'Average of last 5 competitions': 'Last 5', 'Recency-weighted average': 'Wtd', 'Log-curve fit': 'Curve', 'EGA': 'MEGA' };
   function pct(x, d) { return x == null ? '–' : Number(x).toFixed(d == null ? 1 : d) + '%'; }
 
   function barChart(host) {
@@ -82,7 +84,7 @@
     var max = Math.max.apply(null, rows.map(function (r) { return r.mean; }));
     var step = max <= 6 ? 1 : max <= 12 ? 2 : max <= 30 ? 5 : 10;
     var axisMax = Math.ceil(max / step) * step;
-    var plot = el('div', { class: 'plot', role: 'img', 'aria-label': 'Bar chart of average miss in percent for each method. ' + rows.map(function (r) { return r.method + ' ' + pct(r.mean); }).join('; ') + '.' });
+    var plot = el('div', { class: 'plot', role: 'img', 'aria-label': 'Bar chart of average miss in percent for each method. ' + rows.map(function (r) { return nm(r.method) + ' ' + pct(r.mean); }).join('; ') + '.' });
     var grid = el('div', { class: 'gridline', 'aria-hidden': 'true' });
     for (var v = 0; v <= axisMax + 1e-9; v += step) {
       var left = (v / axisMax * 100) + '%';
@@ -93,7 +95,7 @@
     plot.appendChild(grid);
     rows.forEach(function (r) {
       var isEga = r.method === 'EGA';
-      plot.appendChild(el('div', { class: 'row-label' + (isEga ? ' is-ega' : '') }, r.method));
+      plot.appendChild(el('div', { class: 'row-label' + (isEga ? ' is-ega' : '') }, nm(r.method)));
       var bar = el('div', { class: 'bar' + (isEga ? ' is-ega' : '') });
       bar.style.width = (r.mean / axisMax * 100) + '%';
       plot.appendChild(el('div', { class: 'row-track' }, bar, el('span', { class: 'val' }, pct(r.mean))));
@@ -103,7 +105,7 @@
     var tbl = el('table', { class: 'mini' },
       el('thead', null, el('tr', null, el('th', null, 'Method'), el('th', null, 'Average miss'), el('th', null, 'Typical (median) miss'))),
       el('tbody', null, rows.map(function (r) {
-        return el('tr', null, el('td', null, r.method), el('td', { class: r.method === 'EGA' ? 'is-ega' : '' }, pct(r.mean)), el('td', null, pct(r.median)));
+        return el('tr', null, el('td', null, nm(r.method)), el('td', { class: r.method === 'EGA' ? 'is-ega' : '' }, pct(r.mean)), el('td', null, pct(r.median)));
       })));
     var tableView = el('div', { class: 'table-wrap', hidden: true }, tbl);
     var toggle = el('button', { class: 'link-btn', type: 'button', 'aria-pressed': 'false' }, 'Show as table');
@@ -132,11 +134,11 @@
     host.textContent = '';
     host.appendChild(el('p', { class: 'big' },
       beaten === others.length
-        ? 'EGA had the lowest error of all ' + (others.length + 1) + ' methods.'
-        : 'EGA beat ' + beaten + ' of the ' + others.length + ' simpler methods.'));
+        ? 'MEGA had the lowest error of all ' + (others.length + 1) + ' methods.'
+        : 'MEGA beat ' + beaten + ' of the ' + others.length + ' simpler methods.'));
     host.appendChild(el('p', null,
-      'EGA misses by ' + pct(ega.mean) + ' on average. The best simple method, the ' + best.method.toLowerCase() + ', misses by ' + pct(best.mean) +
-      (rel > 0 ? ', so EGA cuts the error by about ' + rel + '%.' : '.')));
+      'MEGA misses by ' + pct(ega.mean) + ' on average. The best simple method, the ' + best.method.toLowerCase() + ', misses by ' + pct(best.mean) +
+      (rel > 0 ? ', so MEGA cuts the error by about ' + rel + '%.' : '.')));
     host.appendChild(el('p', null,
       'In seconds: for a cuber who really averages 10.00 s, a ' + pct(ega.mean) + ' miss is about ' + (ega.mean / 10).toFixed(2) +
       ' s. The typical (median) miss is smaller, ' + pct(ega.median) + ', because the average is pulled up by hard cases such as newcomers who are improving fast.'));
@@ -150,8 +152,8 @@
     if (!groups || !groups.length) return null;
     var methods = methodOrder().filter(function (m) { return groups[0].values[m] != null; });
     var head = el('tr', null, el('th', null, title),
-      methods.map(function (m) { return el('th', null, m.indexOf('-') >= 0 ? el('span', { style: 'white-space:nowrap' }, m) : m); }),
-      el('th', null, 'Predictions'));
+      methods.map(function (m) { return el('th', { title: nm(m) === m ? m : 'MEGA' }, SHORT[m] || m); }),
+      el('th', { class: 'h-sm' }, 'Tests'));
     var body = groups.map(function (g) {
       var best = Math.min.apply(null, methods.map(function (m) { return g.values[m]; }));
       return el('tr', null,
@@ -160,9 +162,9 @@
           var cls = (m === 'EGA' ? 'is-ega' : '') + (g.values[m] === best ? ' is-best' : '');
           return el('td', { class: cls.trim() }, pct(g.values[m]));
         }),
-        el('td', { class: 'rows' }, E.fmtInt(g.rows)));
+        el('td', { class: 'rows h-sm' }, E.fmtInt(g.rows)));
     });
-    return el('div', { class: 'table-wrap' }, el('table', { class: 'mini' }, el('thead', null, head), el('tbody', null, body)));
+    return el('div', { class: 'table-wrap' }, el('table', { class: 'mini fixed' }, el('thead', null, head), el('tbody', null, body)));
   }
 
   function groups(host, note) {
@@ -181,12 +183,12 @@
     }
     if (all.length) {
       lines.push(egaBest === all.length
-        ? 'In every group above, EGA has the lowest error of the methods shown.'
-        : 'EGA has the lowest error in ' + egaBest + ' of the ' + all.length + ' groups above.');
+        ? 'In every group above, MEGA has the lowest error of the methods shown.'
+        : 'MEGA has the lowest error in ' + egaBest + ' of the ' + all.length + ' groups above.');
     }
     note.textContent = '';
     lines.forEach(function (t) { note.appendChild(el('p', null, t)); });
-    note.appendChild(el('p', { class: 'table-note' }, 'Average miss, in percent. The best value in each row is in bold; EGA is shaded.'));
+    note.appendChild(el('p', { class: 'table-note' }, 'Average miss, in percent. The best value in each row is in bold; MEGA is shaded. Columns: Last = last competition average; Last 3 and Last 5 = average of the last 3 or 5 competitions; Wtd = recency-weighted average; Curve = log-curve fit; Tests = number of predictions scored.'));
   }
 
   function coverage() {

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EGA: Estimated Global Average for 3x3 speedcubing</title>
-  <meta name="description" content="EGA estimates the average a speedcuber can expect at their next competitions, using their whole competition history instead of one lucky day or a few recent results.">
+  <title>MEGA: Machine Estimated Global Average for 3x3 speedcubing</title>
+  <meta name="description" content="MEGA estimates the average a speedcuber can expect at their next competitions, using their whole competition history instead of one lucky day or a few recent results.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -13,72 +13,60 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="EGA, home">
+      <a class="brand" href="index.html" aria-label="MEGA, home">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="currentColor"><rect width="6" height="6" rx="1.5"/><rect x="8" width="6" height="6" rx="1.5"/><rect x="16" width="6" height="6" rx="1.5"/><rect y="8" width="6" height="6" rx="1.5"/><rect y="16" width="6" height="6" rx="1.5"/><rect x="8" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="8" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></g><rect x="8" y="8" width="6" height="6" rx="1.5" fill="#ff9b2f"/></svg>
-        EGA
+        MEGA
       </a>
       <nav class="nav" aria-label="Main">
         <a href="index.html" aria-current="page">About</a>
         <a href="top100.html">Top 100</a>
-        <a href="check.html">Check your EGA</a>
+        <a href="check.html">Check your MEGA</a>
       </nav>
     </div>
   </header>
+
+  <div class="acronym" role="note" aria-label="MEGA stands for Machine Estimated Global Average">
+    <div class="wrap">
+      <span class="acr-word"><b>M</b>achine</span>
+      <span class="acr-word"><b>E</b>stimated</span>
+      <span class="acr-word"><b>G</b>lobal</span>
+      <span class="acr-word"><b>A</b>verage</span>
+    </div>
+  </div>
 
   <main id="main">
     <section class="hero wrap">
       <div>
         <h1>How fast are you, really?</h1>
-        <p class="lead">A personal best shows a cuber's luckiest day. Their last few results show a handful of good or bad scrambles. EGA, the Estimated Global Average, uses everything a cuber has done at official competitions to estimate where they actually are.</p>
+        <p class="lead">A personal best shows a cuber's luckiest day. Their last few results show a handful of good or bad scrambles. MEGA, the Machine Estimated Global Average, uses everything a cuber has done at official competitions to estimate where they actually are.</p>
         <div class="cta">
-          <a class="btn" href="check.html">Check your EGA</a>
+          <a class="btn" href="check.html">Check your MEGA</a>
           <a class="btn btn-ghost" href="top100.html">See the top 100</a>
         </div>
       </div>
       <figure class="hero-fig">
         <div class="display" id="hero-display">
-          <div class="display-label">Estimated global average</div>
+          <div class="display-label">Machine estimated global average</div>
           <p class="display-range">9.52 s, 95% range 9.21 to 9.87 s</p>
         </div>
-        <figcaption>A made-up cuber. Each dot is one competition average. The best result and the latest one are both far from where this cuber really is.</figcaption>
       </figure>
     </section>
 
     <section class="section" id="why">
-      <div class="wrap split">
+      <div class="wrap">
         <h2>A single average says less than it seems</h2>
-        <div class="prose">
+        <div class="prose why-prose" style="margin-top:24px">
           <p>An official average is five solves. On another day, the same cuber at the same level could post a result several percent faster or slower: a lucky scramble, a nervous round, a cube that pops. Rankings built on personal bests keep only the luckiest of those days.</p>
           <p>The usual fix is to look at recent results, such as the last competition or the average of the last few. That smooths out some of the luck, but it is still a handful of attempts, and it throws away everything else we know about a cuber: how quickly they have been improving, how consistent they are, how long they have been competing.</p>
-          <p>EGA asks a simpler question. Given everything this cuber has done at official competitions, what is their level right now?</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="what">
-      <div class="wrap">
-        <p class="statement">EGA is the average you can expect at your next competitions, based on your whole competition history.</p>
-        <div class="triptych">
-          <div>
-            <h3>An estimate, not a promise</h3>
-            <p>It is the middle of the results you could plausibly get. At any single competition you will be faster or slower, which is why every EGA comes with a 95% range.</p>
-          </div>
-          <div>
-            <h3>Built from everything</h3>
-            <p>How fast you have been, how that has changed, how consistent your solves are, and how often you compete all feed in. No single result decides it.</p>
-          </div>
-          <div>
-            <h3>3x3 only, for now</h3>
-            <p>EGA uses official WCA 3x3 averages and needs at least three competitions with a valid average to say anything useful.</p>
-          </div>
+          <p>MEGA asks a simpler question. Given everything this cuber has done at official competitions, what is their level right now?</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="method">
       <div class="wrap">
-        <h2>How EGA was built</h2>
-        <p class="method-intro">No maths needed. The short version: we taught a computer program to predict the future from the past, then graded it on competitions it had never seen.</p>
+        <h2>How MEGA was built</h2>
+        <p class="method-intro">We taught a computer program to predict the future from the past, then graded it on competitions it had never seen.</p>
 
         <ol class="steps">
           <li>
@@ -120,14 +108,14 @@
           <li>
             <div>
               <h3>Retrain on everything</h3>
-              <p>After grading, the final models were retrained on all results, including the most recent competitions, so the EGA you see uses the latest data.</p>
+              <p>After grading, the final models were retrained on all results, including the most recent competitions, so the MEGA you see uses the latest data.</p>
             </div>
           </li>
         </ol>
 
-        <h3 class="subhead" id="scoreboard">How EGA scored against simpler methods</h3>
+        <h3 class="subhead" id="scoreboard">How MEGA scored against simpler methods</h3>
         <div class="prose">
-          <p>A fancier method has to beat the simple ones, or it is not worth using. We scored five simple methods on exactly the same predictions as EGA:</p>
+          <p>A fancier method has to beat the simple ones, or it is not worth using. We scored five simple methods on exactly the same predictions as MEGA:</p>
         </div>
         <dl class="defs">
           <dt>Last competition average</dt><dd>Assume you will do what you did last time.</dd>
@@ -142,24 +130,24 @@
         </figure>
         <div class="verdict" id="score-verdict"></div>
 
-        <h3 class="subhead">Where EGA is more and less reliable</h3>
+        <h3 class="subhead">Where MEGA is more and less reliable</h3>
         <div class="group-tables" id="score-groups"></div>
         <div class="prose" id="score-groups-note" style="margin-top:20px"></div>
 
-        <h3 class="subhead">What EGA can't do</h3>
+        <h3 class="subhead">What MEGA can't do</h3>
         <div class="prose">
           <ul>
             <li>It does not predict one specific competition. Anyone can have a great or terrible day, and the 95% range shows how much.</li>
             <li>It only knows official 3x3 results. Practice times, a new cube, an injury or a change of method are invisible to it.</li>
             <li>An estimate is as of the cuber's last competition. Someone who has not competed for a year may be faster or slower now.</li>
             <li>Close neighbors in a ranking are often statistically tied. When two cubers' ranges overlap heavily, a gap of a few hundredths of a second means very little.</li>
-            <li>The scores above describe the test period only. Cubing keeps changing, with new hardware and new methods, so EGA should be re-graded as new results arrive.</li>
+            <li>The scores above describe the test period only. Cubing keeps changing, with new hardware and new methods, so MEGA should be re-graded as new results arrive.</li>
           </ul>
         </div>
 
         <h3 class="subhead">Where the data comes from</h3>
         <div class="prose">
-          <p>All results come from the WCA results database, which records every official competition. This information is based on competition results owned and maintained by the World Cube Association, published at <a href="https://worldcubeassociation.org/results">https://worldcubeassociation.org/results</a> as of <span data-export-date>the date of the latest export</span>. EGA is an independent project and is not affiliated with or endorsed by the WCA.</p>
+          <p>All results come from the WCA results database, which records every official competition. This information is based on competition results owned and maintained by the World Cube Association, published at <a href="https://worldcubeassociation.org/results">https://worldcubeassociation.org/results</a> as of <span data-export-date>the date of the latest export</span>. MEGA is an independent project and is not affiliated with or endorsed by the WCA.</p>
         </div>
       </div>
     </section>
@@ -167,8 +155,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>EGA: Estimated Global Average. Results through <span data-through>the latest export</span>.</p>
-      <p>This information is based on competition results owned and maintained by the World Cube Association, published at <a href="https://worldcubeassociation.org/results">https://worldcubeassociation.org/results</a> as of <span data-export-date>the date of the latest export</span>. EGA is an independent project, not affiliated with or endorsed by the WCA.</p>
+      <p>MEGA: Machine Estimated Global Average. Results through <span data-through>the latest export</span>.</p>
+      <p>This information is based on competition results owned and maintained by the World Cube Association, published at <a href="https://worldcubeassociation.org/results">https://worldcubeassociation.org/results</a> as of <span data-export-date>the date of the latest export</span>. MEGA is an independent project, not affiliated with or endorsed by the WCA.</p>
     </div>
   </footer>
 

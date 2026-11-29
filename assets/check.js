@@ -1,4 +1,4 @@
-/* EGA "Check your EGA" page. Looks up one or more WCA IDs in the per-year data files (data/p/<year>.js). */
+/* MEGA "Check your MEGA" page. Looks up one or more WCA IDs in the per-year data files (data/p/<year>.js). */
 (function () {
   'use strict';
   var E = window.EGA, el = E.el, svgEl = E.svgEl, META = E.META;
@@ -20,7 +20,7 @@
   };
   function loadShard(yr) {
     if (cache[yr]) return Promise.resolve(cache[yr]);
-    if (META.years && META.years.indexOf(yr) < 0) return Promise.resolve(null);   // no one from that year has an EGA
+    if (META.years && META.years.indexOf(yr) < 0) return Promise.resolve(null);   // no one from that year has a MEGA
     return new Promise(function (resolve) {
       var first = !pending[yr];
       (pending[yr] = pending[yr] || []).push(resolve);
@@ -74,7 +74,7 @@
 
     var yr0 = new Date(pts[0].t).getUTCFullYear(), yr1 = new Date(t1).getUTCFullYear();
     var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-      'aria-label': 'Chart of ' + pts.length + ' competition averages from ' + yr0 + ' to ' + yr1 + ', and an EGA of ' + r.e.toFixed(2) + ' seconds with a 95% range of ' + r.lo.toFixed(2) + ' to ' + r.hi.toFixed(2) + ' seconds.' });
+      'aria-label': 'Chart of ' + pts.length + ' competition averages from ' + yr0 + ' to ' + yr1 + ', and a MEGA of ' + r.e.toFixed(2) + ' seconds with a 95% range of ' + r.lo.toFixed(2) + ' to ' + r.hi.toFixed(2) + ' seconds.' });
 
     niceTicks(vmin, vmax).forEach(function (v) {
       svg.appendChild(svgEl('line', { class: 'grid', x1: M.l, x2: W - M.r, y1: Y(v), y2: Y(v) }));
@@ -101,7 +101,7 @@
     svg.appendChild(svgEl('line', { class: 'whisk', x1: X(tE), x2: X(tE), y1: Y(r.hi), y2: Y(r.lo) }));
     [r.hi, r.lo].forEach(function (v) { svg.appendChild(svgEl('line', { class: 'whisk', x1: X(tE) - 5, x2: X(tE) + 5, y1: Y(v), y2: Y(v) })); });
     svg.appendChild(svgEl('circle', { class: 'ega-dot', cx: X(tE), cy: Y(r.e), r: 5.5 }));
-    svg.appendChild(svgEl('text', { class: 'lbl', x: X(tE) + 12, y: Y(r.e) + 5, text: 'EGA ' + r.e.toFixed(2) }));
+    svg.appendChild(svgEl('text', { class: 'lbl', x: X(tE) + 12, y: Y(r.e) + 5, text: 'MEGA ' + r.e.toFixed(2) }));
     host.textContent = '';
     host.appendChild(svg);
   }
@@ -127,8 +127,8 @@
     var country = E.countryName(r.c);
     var width = r.hi - r.lo;
     var display = el('div', { class: 'display' },
-      el('div', { class: 'display-label' }, 'Estimated global average'),
-      el('div', { class: 'readout' }, E.segDisplay(r.e, { label: 'EGA ' + r.e.toFixed(2) + ' seconds' }), el('span', { class: 'unit' }, 's')),
+      el('div', { class: 'display-label' }, 'Machine estimated global average'),
+      el('div', { class: 'readout' }, E.segDisplay(r.e, { label: 'MEGA ' + r.e.toFixed(2) + ' seconds' }), el('span', { class: 'unit' }, 's')),
       el('p', { class: 'display-range' }, '95% range ', el('b', null, r.lo.toFixed(2) + ' to ' + r.hi.toFixed(2) + ' s')),
       E.rangeBar(r.lo, r.hi, r.e, r.lo - width * 0.7, r.hi + width * 0.7));
 
@@ -138,20 +138,20 @@
       fact('Solves', E.fmtInt(r.s)),
       fact('Last competed', E.fmtDate(r.l)),
       fact('Best official average', r.pr != null ? E.fmtSec(r.pr) + ' s' : '–'),
-      fact('Last 5 competitions', E.fmtSec(r.r5) + ' s', 'for comparison'),
-      fact('Rank by EGA', '#' + E.fmtInt(r.ra), META.n_cubers ? 'of ' + E.fmtInt(META.n_cubers) : ''),
+      fact('Last 5 competitions', E.fmtSec(r.r5) + ' s'),
+      fact('Rank by MEGA', '#' + E.fmtInt(r.ra), META.n_cubers ? 'of ' + E.fmtInt(META.n_cubers) : ''),
       r.rb ? fact('Rank among active', '#' + E.fmtInt(r.rb), META.n_active ? 'of ' + E.fmtInt(META.n_active) : '') : null);
 
     var days = META.active_days || 365;
     var warn = r.a ? null : el('p', { class: 'note-warn' },
-      'This cuber has not competed in the last ' + (days === 365 ? '12 months' : days + ' days') + ', so their EGA is as of ' + E.fmtDate(r.l) + ' and may be out of date.');
+      'This cuber has not competed in the last ' + (days === 365 ? '12 months' : days + ' days') + ', so their MEGA is as of ' + E.fmtDate(r.l) + ' and may be out of date.');
 
     var chartHost = el('div', { class: 'chart' });
     var det = el('details', null, el('summary', null, 'Show the competition averages as a table'));
     det.addEventListener('toggle', function () { if (det.open && !det.querySelector('table')) det.appendChild(historyTable(r)); });
     var fig = el('figure', { class: 'career' },
-      el('figcaption', null, 'Competition averages and EGA'),
-      el('p', { class: 'sub' }, 'Each gray dot is one competition (the mean of its rounds). The blue marker is the EGA with its 95% range. The vertical axis is a log scale.'),
+      el('figcaption', null, 'Competition averages and MEGA'),
+      el('p', { class: 'sub' }, 'Each gray dot is one competition (the mean of its rounds). The blue marker is the MEGA with its 95% range. The vertical axis is a log scale.'),
       chartHost, det);
 
     var node = el('article', { class: 'result' },
@@ -183,7 +183,7 @@
       });
       var msgs = [];
       if (failed.length) msgs.push('Could not load the data for ' + failed.join(', ') + '. Check your connection and try again.');
-      if (missing.length) msgs.push('No EGA for ' + missing.join(', ') + '. Check the spelling. If it is right, this cuber may have fewer than 3 competitions with a valid 3x3 average, which EGA needs.');
+      if (missing.length) msgs.push('No MEGA for ' + missing.join(', ') + '. Check the spelling. If it is right, this cuber may have fewer than 3 competitions with a valid 3x3 average, which MEGA needs.');
       setStatus(msgs, msgs.length > 0);
       charts = [];
       found.forEach(function (f) {
