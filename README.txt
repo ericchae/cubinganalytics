@@ -1,0 +1,35 @@
+EGA website
+===========
+
+What is in this folder
+  index.html     About page: introduction, what EGA is, methodology, scoreboard
+  top100.html    Top 100 table
+  check.html     Look up any WCA ID
+  assets/        styles, scripts, fonts
+  data/          the numbers the pages show (this is the only part that changes)
+
+See it on your own computer
+  Double-click index.html. It works without any server.
+  The data in this folder is SAMPLE DATA (made-up cubers) so you can see the design.
+  The scoreboard on the About page uses the real test results from your own run.
+
+Put in the real data
+  1. Run the notebook (ega_model_and_site_data.ipynb) in Google Colab, Runtime -> Run all.
+  2. Step 8 downloads ega_site_data.zip. Unzip it. It contains a folder called data.
+  3. Delete the data folder in this website folder and put the new one in its place.
+     The yellow "sample data" bar disappears by itself.
+  4. Open index.html again and check the Top 100 page.
+
+Publish it for free
+  Any "static site" host works, because this site is only plain files:
+  GitHub Pages, Netlify (drag the whole folder onto Netlify Drop), or Cloudflare Pages.
+  Upload this whole folder (index.html must be at the top level) and the host gives you
+  a free web address. A custom domain name is the only thing that costs money.
+
+Keeping it fresh
+  The WCA updates its results regularly. To refresh EGA, run the notebook again,
+  replace the data folder, and upload the folder again. Takes about 15 to 20 minutes.
+
+Required credit (already in the footer of every page)
+  This information is based on competition results owned and maintained by the World Cube
+  Association, published at https://worldcubeassociation.org/results as of <export date>.

@@ -1,0 +1,1 @@
+window.EGA_META={"sample":true,"export_date":null,"data_through":"2026-11-26","built":"2026-11-28","n_cubers":8996,"n_active":4727,"n_results":843544,"first_year":2003,"years":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024"],"active_days":365,"top_n":100,"model_config":"E1: v1 features","n_cubers_corpus":88723};

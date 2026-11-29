@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your EGA | Estimated Global Average</title>
+  <meta name="description" content="Enter a WCA ID to see your EGA, the Estimated Global Average, with a 95% range, your competition history and where you rank.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-sample-banner>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="EGA, home">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="currentColor"><rect width="6" height="6" rx="1.5"/><rect x="8" width="6" height="6" rx="1.5"/><rect x="16" width="6" height="6" rx="1.5"/><rect y="8" width="6" height="6" rx="1.5"/><rect y="16" width="6" height="6" rx="1.5"/><rect x="8" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="8" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/></g><rect x="8" y="8" width="6" height="6" rx="1.5" fill="#ff9b2f"/></svg>
+        EGA
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">About</a>
+        <a href="top100.html">Top 100</a>
+        <a href="check.html" aria-current="page">Check your EGA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page">
+    <h1>Check your EGA</h1>
+    <p class="lead">Enter a WCA ID to see an estimated global average and its 95% range, based on that cuber's whole 3x3 history.</p>
+
+    <form id="lookup" class="lookup" novalidate>
+      <label for="wca-id">WCA ID or profile link</label>
+      <div class="lookup-row">
+        <input id="wca-id" name="id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="2012ABCD01" aria-describedby="wca-help">
+        <button class="btn" type="submit">Get EGA</button>
+      </div>
+      <p class="help" id="wca-help">A WCA ID is 4 digits, 4 letters and 2 digits, and it is on every WCA profile. You can paste a profile link instead, or several IDs separated by spaces or commas to compare cubers. <a href="https://www.worldcubeassociation.org/persons" target="_blank" rel="noopener">Find a profile on the WCA site</a>.</p>
+      <p class="help" id="try"></p>
+    </form>
+
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="results"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>EGA: Estimated Global Average. Results through <span data-through>the latest export</span>. <a href="index.html#method">How EGA works</a></p>
+      <p>This information is based on competition results owned and maintained by the World Cube Association, published at <a href="https://worldcubeassociation.org/results">https://worldcubeassociation.org/results</a> as of <span data-export-date>the date of the latest export</span>. EGA is an independent project, not affiliated with or endorsed by the WCA.</p>
+    </div>
+  </footer>
+
+  <script src="data/meta.js"></script>
+  <script src="data/top.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/check.js"></script>
+</body>
+</html>
