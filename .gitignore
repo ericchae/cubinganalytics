@@ -1,0 +1,6 @@
+pipeline/executed.ipynb
+pipeline/ega_site_data/
+pipeline/ega_site_data.zip
+pipeline/wca_export_v2_tsv.zip
+pipeline/*.pkl
+__pycache__/

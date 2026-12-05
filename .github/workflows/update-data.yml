@@ -1,0 +1,50 @@
+name: Update MEGA data
+
+on:
+  schedule:
+    - cron: "17 6 3 * *"      # 06:17 UTC on the 3rd of every month
+  workflow_dispatch: {}        # also lets you press "Run workflow" by hand
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: pip install pandas numpy lightgbm matplotlib nbconvert nbclient ipykernel
+
+      - name: Run the notebook (downloads the WCA export, trains, builds the data)
+        working-directory: pipeline
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python -m jupyter nbconvert --to notebook --execute mega_model_and_site_data.ipynb \
+            --output executed.ipynb --ExecutePreprocessor.timeout=-1
+
+      - name: Check the new data and install it
+        run: python3 pipeline/check_and_install.py pipeline/ega_site_data/data data
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "mega-bot"
+          git config user.email "mega-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No change in the data."
+          else
+            git commit -m "Update MEGA data ($(date -u +%Y-%m-%d))"
+            git push
+          fi

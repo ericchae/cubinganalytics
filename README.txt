@@ -33,3 +33,10 @@ Keeping it fresh
 Required credit (already in the footer of every page)
   This information is based on competition results owned and maintained by the World Cube
   Association, published at https://worldcubeassociation.org/results as of <export date>.
+
+Automatic monthly update (GitHub Actions)
+  .github/workflows/update-data.yml runs on the 3rd of every month (and any time you press
+  "Run workflow" on the repository's Actions tab). It downloads the latest WCA export, runs
+  pipeline/mega_model_and_site_data.ipynb, checks the result with pipeline/check_and_install.py,
+  replaces the data folder and commits it. GitHub Pages then republishes the site.
+  If the check fails, nothing is replaced and the run shows a red cross.
