@@ -30,8 +30,24 @@ if ov.get("EGA", 99) >= min(v for k, v in ov.items() if k != "EGA"): problems.ap
 if len(meta.get("years", [])) < 10: problems.append("too few lookup shards")
 if not os.path.isdir(os.path.join(new, "p")): problems.append("no lookup shards")
 
+# ---- past views (data/hist) ----
+hp = os.path.join(new, "hist")
+try:
+    t = open(os.path.join(hp, "meta.js"), encoding="utf-8").read()
+    hm = json.loads(t[t.index("=") + 1:].rstrip().rstrip(";"))
+    avail = hm.get("years", [])
+    if len(avail) < 8: problems.append(f"past views cover only {len(avail)} years")
+    for y in avail:
+        if not os.path.exists(os.path.join(hp, f"{y}.js")): problems.append(f"missing hist/{y}.js")
+    if not os.path.exists(os.path.join(hp, "people.js")): problems.append("missing hist/people.js")
+    if hm.get("last") and meta.get("data_through") and not (0 <= (__import__("datetime").date.fromisoformat(meta["data_through"]) - __import__("datetime").date.fromisoformat(hm["last"])).days <= 3):
+        problems.append(f"past views end {hm['last']} but data runs to {meta['data_through']}")
+    hist_info = f", past views {hm.get('first')}..{hm.get('last')} ({len(avail)} years)"
+except Exception as ex:
+    problems.append(f"past views unreadable: {ex!r}"); hist_info = ""
+
 print(f"cubers {meta.get('n_cubers')}, active {meta.get('n_active')}, through {meta.get('data_through')}, "
-      f"top MEGA {min(es):.2f}, coverage {cov}%, MEGA error {ov.get('EGA')}")
+      f"top MEGA {min(es):.2f}, coverage {cov}%, MEGA error {ov.get('EGA')}{hist_info}")
 if problems:
     print("REFUSING TO INSTALL:\n - " + "\n - ".join(problems)); sys.exit(1)
 tmp = live + ".new"

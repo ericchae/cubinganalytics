@@ -30,6 +30,9 @@
     { key: 'l', cls: 'h-md', label: 'Last competed', type: 'date', desc: true }
   ];
   var state = { key: 'e', dir: 1 };
+  var csvTag = '';
+  var leadEl = document.getElementById('lead-text');
+  var liveLead = leadEl.textContent;
 
   function visibleRows() {
     var list = ALL.filter(function (r) { return !activeBox.checked || r.a; });
@@ -110,7 +113,7 @@
       return [r.rank, r.id, r.n, E.countryName(r.c), r.e, r.lo, r.hi, r.k, r.r, r.s, r.pr, r.r5, r.l].map(q).join(',');
     }));
     var blob = new Blob(['﻿' + lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
-    var a = el('a', { href: URL.createObjectURL(blob), download: 'ega-top-' + TOP_N + '.csv' });
+    var a = el('a', { href: URL.createObjectURL(blob), download: 'mega-top-' + TOP_N + (csvTag ? '-' + csvTag : '') + '.csv' });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
@@ -118,6 +121,16 @@
   qInput.addEventListener('input', render);
   activeBox.addEventListener('change', render);
   document.getElementById('csv').addEventListener('click', csv);
+  // Used by the date picker (history.js): swap in another day's rows, or go back to the live list.
+  window.EGA.table = {
+    setRows: function (rows, opts) {
+      opts = opts || {};
+      ALL = rows;
+      csvTag = opts.csvTag || '';
+      leadEl.textContent = opts.lead || liveLead;
+      render();
+    }
+  };
   if (!ALL.length) {
     countEl.textContent = '';
     table.appendChild(el('tbody', null, el('tr', null, el('td', { class: 'empty left' }, 'The ranking data did not load. Check that the data folder is next to this page.'))));

@@ -29,6 +29,27 @@
     <h1>Top 100 by MEGA</h1>
     <p class="lead"><span id="lead-text">The fastest 3x3 cubers by machine estimated global average, with a 95% range for each.</span> <a href="index.html#method">How MEGA works</a></p>
 
+    <section class="timebar" id="timebar" aria-label="View past rankings" hidden>
+      <span class="tb-label" id="tb-label">Rankings as of</span>
+      <div class="tb-nav" role="group" aria-labelledby="tb-label">
+        <button type="button" class="tb-btn" id="chg-prev" aria-label="Previous change in the list" title="Previous change in the list">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4 4 10l6 6M16 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="tb-btn" id="day-prev" aria-label="Previous day" title="Previous day">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13 4 7 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input type="date" id="asof" aria-label="Date to show">
+        <button type="button" class="tb-btn" id="day-next" aria-label="Next day" title="Next day">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m7 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="tb-btn" id="chg-next" aria-label="Next change in the list" title="Next change in the list">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m10 4 6 6-6 6M4 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-small" id="to-latest">Latest</button>
+    </section>
+    <div class="hist-note" id="hist-note" role="status" hidden></div>
+
     <div class="controls">
       <div class="search"><input id="q" type="search" placeholder="Search by name or WCA ID" aria-label="Search the top 100 by name or WCA ID" autocomplete="off"></div>
       <label class="check"><input id="active-only" type="checkbox" checked> <span id="active-label">Only cubers active in the last 12 months</span></label>
@@ -49,6 +70,7 @@
         <dt>Comps, rounds, solves</dt><dd>Totals for official 3x3 only: competitions attended, rounds taken part in, and solves attempted.</dd>
         <dt>Best average</dt><dd>The cuber's fastest official average ever. It is usually faster than their MEGA, because it is their luckiest day.</dd>
         <dt>Last 5 comps</dt><dd>The average of their last five competition averages. MEGA does not simply use this number.</dd>
+        <dt>Past dates</dt><dd>Use the date box and arrows to see the ranking as it would have looked on any earlier day. The single arrows move one day; the double arrows jump to the next or previous day the list actually changed. A past view uses only results from competitions that started on or before that day, and a model trained only on results from before that year began, so later results cannot leak in. Early dates have far less data behind them, and carry a "Limited data" warning.</dd>
         <dt>Last competed</dt><dd>MEGA is as of this date. Dates in amber mean the cuber has not competed recently, so they may be faster or slower now.</dd>
       </dl>
     </section>
@@ -63,7 +85,9 @@
 
   <script src="data/meta.js"></script>
   <script src="data/top.js"></script>
+  <script src="data/hist/meta.js"></script>
   <script src="assets/common.js"></script>
   <script src="assets/results.js"></script>
+  <script src="assets/history.js"></script>
 </body>
 </html>

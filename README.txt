@@ -40,3 +40,10 @@ Automatic weekly update (GitHub Actions)
   pipeline/mega_model_and_site_data.ipynb, checks the result with pipeline/check_and_install.py,
   replaces the data folder and commits it. GitHub Pages then republishes the site.
   If the check fails, nothing is replaced and the run shows a red cross.
+
+Past rankings (date picker on the Top 100 page)
+  Step 9 of the notebook trains one model per calendar year, using only results known before
+  1 January of that year, and writes one small file per year to data/hist/. The page loads a
+  year only when someone picks a date in it. If data/hist/ is missing, the date picker hides itself.
+  Warning thresholds ("Limited data" / "Very limited data") are the LIMITED and VERY_LIMITED
+  constants at the top of Step 9.
