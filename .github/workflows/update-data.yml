@@ -2,7 +2,12 @@ name: Update MEGA data
 
 on:
   schedule:
-    - cron: "7 3 * * *"        # daily 03:07 UTC (10:07 pm EST). The WCA export is built at about 00:30 UTC.
+    # GitHub often starts scheduled runs many hours late, so ask four times a day. Extra runs
+    # change nothing when the data is the same, so they are harmless.
+    - cron: "23 3 * * *"       # 10:23 pm EST, shortly after the WCA's daily export (about 00:30 UTC)
+    - cron: "23 9 * * *"
+    - cron: "23 15 * * *"
+    - cron: "23 21 * * *"
   workflow_dispatch: {}        # also lets you press "Run workflow" by hand
 
 permissions:

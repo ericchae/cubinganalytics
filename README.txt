@@ -35,7 +35,7 @@ Required credit (already in the footer of every page)
   Association, published at https://worldcubeassociation.org/results as of <export date>.
 
 Automatic weekly update (GitHub Actions)
-  .github/workflows/update-data.yml runs every day at 03:07 UTC (10:07 pm EST), after the WCA's daily export (and any time you press
+  .github/workflows/update-data.yml runs four times a day (03:23, 09:23, 15:23 and 21:23 UTC; GitHub often starts scheduled runs late), after the WCA's daily export (and any time you press
   "Run workflow" on the repository's Actions tab). It downloads the latest WCA export, runs
   pipeline/mega_model_and_site_data.ipynb, checks the result with pipeline/check_and_install.py,
   replaces the data folder and commits it. GitHub Pages then republishes the site.

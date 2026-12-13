@@ -128,6 +128,9 @@
     document.querySelectorAll('[data-export-date]').forEach(function (n) {
       n.textContent = asOf ? fmtDate(asOf, { month: 'long' }) : 'the date of the latest export';
     });
+    document.querySelectorAll('[data-built]').forEach(function (n) {
+      n.textContent = META.built ? fmtDate(META.built, { month: 'long' }) : 'recently';
+    });
     document.querySelectorAll('[data-through]').forEach(function (n) {
       n.textContent = META.data_through ? fmtDate(META.data_through, { month: 'long' }) : 'the latest export';
     });
